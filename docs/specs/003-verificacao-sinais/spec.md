@@ -72,7 +72,7 @@ mesmo com mamografia recente.
 | RF-08 | Qualquer opção de P4 diferente de `none` exibe na hora, na própria etapa, um aviso acolhedor e visível para procurar atendimento (texto em 7.1). |
 | RF-09 | O resultado mostra blocos independentes, nesta ordem: alerta (se houver sinal) → próximo passo → orientação de rastreamento → conteúdos complementares (regras em 6). |
 | RF-10 | O resultado nunca mostra número, porcentagem, score ou classificação de risco. |
-| RF-11 | O botão principal do site ("Verificar sinais", no cabeçalho e na home) leva a este fluxo (DEC-007). |
+| RF-11 | O botão principal do site ("Verificar sinais", no cabeçalho e na home) leva a este fluxo (DEC-007). **Em revisão:** os pontos de entrada dependem da decisão sobre o propósito do login ([pendencias.md](../../produto/pendencias.md)). Até lá, a rota existe sem link no site. |
 
 ## 6. Regras do resultado
 

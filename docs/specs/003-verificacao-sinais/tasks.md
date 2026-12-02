@@ -14,5 +14,5 @@
 - [ ] **T-06** `form` Navegação: Voltar/Continuar, respostas preservadas, foco no título de cada etapa — entrega RF-04, CA-12, RNF-03
 - [ ] **T-07** `infra` + `form` Vitest no projeto e no CI; `buildGuidance` e `toggleSign` com testes — entrega CA-05, CA-07 a CA-11 · depende da DEC-014 e da pendência dos 50–74 anos
 - [ ] **T-08** `form` Tela de resultado com os blocos de `buildGuidance` e os conteúdos complementares — entrega RF-09, RF-10 · depende de T-07
-- [ ] **T-09** `front` Botão "Verificar sinais" no cabeçalho e na home — entrega RF-11, CA-15 · depende de T-08 e das fontes da seção 10
+- [ ] **T-09** `front` Botão "Verificar sinais" no cabeçalho e na home — entrega RF-11, CA-15 · depende de T-08, das fontes da seção 10 e da **decisão sobre o propósito do login e os pontos de entrada** ([pendencias.md](../../produto/pendencias.md)); o RF-11 pode mudar
 - [ ] **T-10** `form` Verificação final contra todos os CA (teclado, zoom, alto contraste, 360 px, leitor de tela, aba Rede), registrada no PR — entrega CA-13, CA-14
