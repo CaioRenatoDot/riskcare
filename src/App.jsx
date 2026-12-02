@@ -24,7 +24,7 @@ import { useAuth } from './contexts/AuthContext.jsx'
 
 // Abertura do site: logo sendo desenhada com "Carregando…" e, ao terminar, o nome RiskCare surgindo.
 // Em produção roda só na primeira visita da sessão; em desenvolvimento roda sempre, com um tempo mínimo
-// (TEMPORÁRIO, para visualizar a animação; remover quando não for mais útil — FR-28).
+// (TEMPORÁRIO, para visualizar a animação; remover quando não for mais útil — MNT-05).
 const INTRO_MIN_MS = import.meta.env.DEV ? 3500 : 0
 const INTRO_REVEAL_MS = 1100
 const INTRO_SEEN_KEY = 'riskcare:intro-seen'

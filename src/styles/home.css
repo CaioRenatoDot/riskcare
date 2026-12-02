@@ -1,4 +1,4 @@
-/* Home (portal público e painel de quem está logada) — ver docs/design/home-portal.md.
+/* Home (portal público e painel de quem está logada) — ver docs/specs/001-home-portal/spec.md.
    Tamanhos multiplicados pela escala do zoom de acessibilidade. */
 .home-page {
   --home-scale: var(--accessibility-font-scale, 1);

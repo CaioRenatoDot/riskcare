@@ -16,7 +16,7 @@ function getProgress(stepIndex) {
   return stepIndex === 0 ? 6 : Math.round((stepIndex / STEPS.length) * 100)
 }
 
-// Verificação de sinais (FM-40): fluxo público, sem login e sem score. Spec em docs/formulario-simplificado-v2.md.
+// Verificação de sinais (SPEC-003): fluxo público, sem login e sem score. Spec em docs/specs/003-verificacao-sinais/.
 function SignsCheckPage() {
   const [stepIndex, setStepIndex] = useState(0)
   const [accepted, setAccepted] = useState(false)

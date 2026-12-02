@@ -1,6 +1,6 @@
 // Notícias com curadoria manual: apenas fontes oficiais, conferidas antes de entrar.
 // Para atualizar: acrescente o item no topo (mais recente primeiro) e confira data e link na fonte.
-// A busca automática no back está planejada em PLANEJAMENTO.md (seção 3.6) e CHECKLIST.md (BK-13).
+// A busca automática no back está planejada na SPEC-009 (docs/specs/009-noticias-automaticas/spec.md).
 
 export const NEWS_REVIEWED_AT = '2026-10-28'
 
