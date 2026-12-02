@@ -45,6 +45,10 @@ para trás:
   conduzido pelo Caio Gabriel. Definir quem muda o status para "Aprovada".
 - [ ] **Template de PR** (`.github/pull_request_template.md`) pedindo spec, tarefas e critérios de aceite
   verificados? Ajuda a manter o SDD sem depender de memória.
+- [ ] **Política de releases.** Existem a v1.0.0 (versão acadêmica, commit `2acccce`) e a v1.1.0 (redesenho, `main`
+  em 02/12/2026). Objetivo do Caio: poucas releases, só em mudanças muito grandes, pensando no TCC. Definir o
+  critério de nova versão, se as notas citam specs e PRs, se o `version` do `package.json` acompanha e se a v1.1.0
+  continua como está. Registrar em [decisoes.md](decisoes.md) e no CLAUDE.md.
 - [ ] **Specs concluídas antes do SDD** (SPEC-001 e SPEC-002) ficam como estão, sem RF/CA numerados? Proposta: sim,
   são registro do que foi feito.
 
