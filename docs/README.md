@@ -11,6 +11,7 @@ especificada e planejada antes de ser codada, e o código é conferido contra a 
 | [produto/visao.md](produto/visao.md) | O que o RiskCare quer ser, para quem, com quais funcionalidades e páginas? | Quando o produto muda de direção |
 | [produto/roadmap.md](produto/roadmap.md) | O que está sendo feito agora, o que vem depois e em que estado está cada spec? | A cada PR |
 | [produto/decisoes.md](produto/decisoes.md) | Por que escolhemos X? O que ainda falta decidir? | A cada decisão de produto, design ou técnica |
+| [produto/pendencias.md](produto/pendencias.md) | O que decidir e ajustar antes de voltar às specs (temporário) | Até ficar vazio; depois é apagado |
 | [specs/](specs/) | O que exatamente cada funcionalidade faz (spec), como será feita (plano) e em quais passos (tarefas)? | Durante o ciclo da funcionalidade |
 | [design/design-system.md](design/design-system.md) | Cores, tipografia, o que evitar, imagens e créditos | Quando a identidade visual muda |
 | [historico/](historico/) | Como o projeto era antes (fase acadêmica, diagnóstico inicial, IDs antigos) | Não muda |

@@ -6,14 +6,17 @@
 
 ## Agora
 
-**SPEC-003 Verificação de sinais** ([spec](../specs/003-verificacao-sinais/spec.md) ·
+**Ajustes básicos e pendências** ([pendencias.md](pendencias.md)): decisões a tomar e ajustes da documentação antes de
+continuar as specs. Ajustes que mudarem o site são anotados lá, para atualizar a documentação depois.
+
+**Em seguida, SPEC-003 Verificação de sinais** ([spec](../specs/003-verificacao-sinais/spec.md) ·
 [plano](../specs/003-verificacao-sinais/plan.md) · [tarefas](../specs/003-verificacao-sinais/tasks.md))
 - Feito: T-01, tela inicial, barra de progresso e rota `/verificar-sinais` (PR #20).
 - **Antes de continuar:** aprovar o plano, decidir a DEC-014 (resultado no navegador) e a DEC-015 (município só com o
   localizador) e resolver a pendência da regra dos 50–74 anos com mamografia `never`/`unknown`.
 - Próximo: T-02 a T-06 (etapas), depois T-07 e T-08 (orientação e resultado).
 
-## Em seguida
+## Depois da SPEC-003
 
 1. **SPEC-005**: página "O que é câncer de mama?" (linkada pelo resultado da SPEC-003) e o registro de fontes.
 2. **SPEC-004**, etapa 1: orientação por UF no resultado e em `/onde-buscar-ajuda`.
