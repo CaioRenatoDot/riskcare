@@ -53,7 +53,7 @@ Legenda: ✅ existe · 🛠️ em construção · 💡 planejada (com a spec res
 
 ```text
 /                          Início (portal ou painel, se logada) ✅
-/verificar-sinais          Verificação de sinais 🛠️ SPEC-003
+/verificar-sinais          Verificação de sinais 🛠️ SPEC-003 (no ar, mas sem link no site; ver pendencias.md)
 /sinais-de-alerta          ✅
 /mamografia                ✅
 /onde-buscar-ajuda         ✅ (ganha o localizador na SPEC-004)

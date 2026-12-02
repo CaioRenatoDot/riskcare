@@ -39,6 +39,29 @@ para trás:
 - [ ] **SPEC-003/RNF-04:** o fluxo precisa funcionar a partir de 360 px de largura. Antes, a spec só dizia
   "funciona em celular".
 
+### Propósito do login e lugar da verificação de sinais no fluxo
+
+O Caio quer explorar **para que serve o login** no RiskCare antes de decidir onde a verificação de sinais entra.
+O resultado pode mudar o fluxo do site e, com isso, a DEC-007, a SPEC-003 (RF-11 e T-09) e a SPEC-008.
+
+- [ ] **Qual a finalidade da conta?** Hoje o login só é exigido pela avaliação antiga (`/formulario` e
+  `/resultados`) e alimenta o painel da home. Hipóteses a avaliar: salvar o histórico (SPEC-008), acompanhar
+  lembretes de mamografia, acessar a avaliação ampliada (SPEC-006) ou não ter conta nenhuma (DEC-018).
+- [ ] **Onde a verificação de sinais entra no fluxo?** A tela existe e está em produção desde a v1.1.0
+  (`/verificar-sinais`), mas **nenhuma página aponta para ela**: só se chega digitando o endereço. A tela inicial
+  funciona; as etapas mostram "em construção". Pontos de entrada levantados em 02/12/2026, ainda **não decididos**:
+  - botão de destaque do cabeçalho, hoje "Fazer avaliação" → `/formulario` (`Navbar.jsx`);
+  - botão principal da abertura da home, hoje "Fazer avaliação" (`PortalSections.jsx`);
+  - botão no fim das páginas de conteúdo (`ContentPage.jsx`) e link do rodapé (`Footer.jsx`);
+  - chamada no fim de `/sinais-de-alerta`;
+  - painel de quem está logada (`HomeBlocks.jsx`), que hoje mostra a avaliação antiga.
+- [ ] **O que acontece com a avaliação antiga** se os botões públicos passarem a levar à verificação de sinais?
+  Esconder dos visitantes (fica só no painel de quem tem conta) ou manter um link discreto até a SPEC-006.
+- [ ] **Esconder `/verificar-sinais` em produção** até as etapas ficarem prontas? Hoje quem tiver o link vê
+  "em construção" depois de "Começar".
+
+Até essa decisão, **não ligar a tela a nenhuma página** (a SPEC-003/T-09 fica bloqueada).
+
 ### De processo
 
 - [ ] **Quem aprova uma spec?** A documentação diz "o dono do projeto". O repositório é do Caio Renato e o produto é
