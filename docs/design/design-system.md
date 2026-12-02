@@ -1,7 +1,7 @@
 # Design system — RiskCare
 
 > Decidido em 28/10/2026. Vale para **todas as telas**.
-> Referência de estrutura da home: [home/](home/) (exportação do Stitch). A referência mostra a organização da
+> Referência de estrutura da home: [referencia-stitch/](../specs/001-home-portal/referencia-stitch/) (exportação do Stitch). A referência mostra a organização da
 > página; as cores, os ícones e o excesso de cards dela **não** devem ser copiados (ver seção 4).
 
 ## 1. Direção
@@ -59,7 +59,7 @@ apoio 14. O zoom de texto da acessibilidade continua multiplicando essa escala.
 - **Etiquetas em todos os cantos** ("Biblioteca Médica", "Agendado"…). Só quando informam algo útil.
 - **Texto emotivo demais.** Acolhedor, mas direto e objetivo.
 - **Estrutura de landing page.** A home é um portal (atalhos, notícias, apoio), não uma sequência de seções de
-  venda. Ver [home-portal.md](home-portal.md).
+  venda. Ver [SPEC-001](../specs/001-home-portal/spec.md).
 - **Conteúdo fictício.** Nada de nomes de médicos, clínicas, serviços ou números que não existem (ver regras de
   conteúdo no [CLAUDE.md](../../CLAUDE.md)).
 
@@ -79,7 +79,7 @@ apoio 14. O zoom de texto da acessibilidade continua multiplicando essa escala.
   licença não exige, e registro na tabela abaixo. Arquivos em `public/images/`, até ~1200 px de largura.
 - **Logo:** redesenhada em SVG a partir do PNG original, com o laço sendo desenhado ao carregar e ao passar o
   mouse/focar a marca; parada para quem prefere menos movimento. Detalhes, comparação com o original e como editar:
-  [logo.md](logo.md).
+  [SPEC-002](../specs/002-logo-e-abertura/spec.md).
 
 | Arquivo | Uso | Autor / fonte | Licença |
 |---------|-----|---------------|---------|

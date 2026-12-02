@@ -1,10 +1,14 @@
-# Logo do RiskCare em SVG (com o laço sendo desenhado)
+# SPEC-002 — Logo em SVG, animação e abertura do site
 
-> Feito em 28/10/2026, na branch `feat/front-home-redesign`. Itens no [CHECKLIST.md](../../CHECKLIST.md): FR-18, FR-19 e FR-25.
+> **Status:** Concluída (feita em 28 e 29/10/2026, entregue no PR #19)
+> **Prioridade:** Média
+> Entregou os antigos FR-18, FR-19, FR-27, FR-31 e FR-32 (ver [ids-antigos.md](../../historico/ids-antigos.md)).
+> Spec escrita antes da adoção do SDD, como registro do que foi feito. O que falta virou manutenção: MNT-05 (tempo
+> mínimo da abertura) e MNT-08 (SVG nas demais telas).
 
 ## 1. Por que
 
-A logo original existe apenas como imagem PNG ([public/riskcare_logo.png](../../public/riskcare_logo.png)) e não há
+A logo original existe apenas como imagem PNG ([public/riskcare_logo.png](../../../public/riskcare_logo.png)) e não há
 arquivo vetorial (confirmado pelo Caio). Uma imagem PNG só pode ser movida, aumentada ou esmaecida; não dá para
 "desenhar" o laço. A primeira tentativa foi um batimento suave do PNG, que não agradou: o objetivo é ver o **laço
 sendo desenhado**.
@@ -25,7 +29,7 @@ a pixel**: as curvas foram simplificadas, e o laço tem espessura constante (no 
 
 ## 3. Estrutura do SVG
 
-`viewBox="9 9 80 80"`. Camadas, de baixo para cima ([src/components/RiskCareLogo.jsx](../../src/components/RiskCareLogo.jsx)):
+`viewBox="9 9 80 80"`. Camadas, de baixo para cima ([src/components/RiskCareLogo.jsx](../../../src/components/RiskCareLogo.jsx)):
 
 | Camada | Classe | Forma | Cor |
 |--------|--------|-------|-----|
@@ -48,7 +52,7 @@ fundo, definida pela variável `--rc-logo-gap`:
 
 ## 4. Animação
 
-Feita só com CSS ([src/styles/logo.css](../../src/styles/logo.css)), sem biblioteca. Os caminhos do laço e da dobra
+Feita só com CSS ([src/styles/logo.css](../../../src/styles/logo.css)), sem biblioteca. Os caminhos do laço e da dobra
 usam `pathLength="1"`; a animação leva `stroke-dashoffset` de 1 (invisível) a 0 (completo).
 
 | Momento | O que acontece |
@@ -66,14 +70,14 @@ Comportamento:
   redesenhado (cerca de 1,9 s de animação) e, no resto do ciclo, a logo fica completa. O intervalo longo evita
   movimento constante ao lado do conteúdo. (Até 29/10/2026 a animação tocava só ao carregar e ao passar o mouse.)
 - **Rodapé:** logo parada (`<RiskCareLogo />` sem `animated`).
-- **Tela de carregamento** ([RouteLoadingPage.jsx](../../src/components/RouteLoadingPage.jsx), usada ao verificar o
+- **Tela de carregamento** ([RouteLoadingPage.jsx](../../../src/components/RouteLoadingPage.jsx), usada ao verificar o
   acesso, ao carregar a home, no login e no cadastro): logo grande (112 px) em **loop** — desenha, segura um instante,
-  esmaece e recomeça a cada 2,6 s (classe `rc-logo--loop`, em [src/styles/loading.css](../../src/styles/loading.css)).
+  esmaece e recomeça a cada 2,6 s (classe `rc-logo--loop`, em [src/styles/loading.css](../../../src/styles/loading.css)).
   Substituiu os três pontinhos que pulavam.
-- **Abertura do site** ([App.jsx](../../src/App.jsx)): ao abrir o site, a tela de carregamento mostra a logo com
+- **Abertura do site** ([App.jsx](../../../src/App.jsx)): ao abrir o site, a tela de carregamento mostra a logo com
   "Carregando…"; quando o carregamento termina, a logo fica completa e o texto dá lugar ao nome **RiskCare**, que
   surge letra por letra (~1,1 s) antes de o site aparecer. Em produção acontece só na primeira visita da sessão
-  (`sessionStorage`); em desenvolvimento acontece sempre, com tempo mínimo de 3,5 s para visualizar (FR-28).
+  (`sessionStorage`); em desenvolvimento acontece sempre, com tempo mínimo de 3,5 s para visualizar (temporário, MNT-05).
 
   ![Quadros da animação em loop da tela de carregamento](logo/carregamento-quadros.png)
 - **Acessibilidade:** com `prefers-reduced-motion: reduce` a logo aparece pronta, sem animação. O SVG é decorativo
@@ -83,11 +87,11 @@ Comportamento:
 
 | Arquivo | Uso |
 |---------|-----|
-| [src/components/RiskCareLogo.jsx](../../src/components/RiskCareLogo.jsx) | Componente React (props `animated`, `className`, `title`) |
-| [src/styles/logo.css](../../src/styles/logo.css) | Cores, fio de separação, animação |
-| [src/styles/loading.css](../../src/styles/loading.css) | Tela de carregamento e animação em loop |
-| [public/riskcare-logo.svg](../../public/riskcare-logo.svg) | Versão estática com cores fixas, para favicon, PDF e compartilhamento |
-| [public/riskcare_logo.png](../../public/riskcare_logo.png) | Original; ainda usado no login, formulário, resultado e favicon (FR-25) |
+| [src/components/RiskCareLogo.jsx](../../../src/components/RiskCareLogo.jsx) | Componente React (props `animated`, `className`, `title`) |
+| [src/styles/logo.css](../../../src/styles/logo.css) | Cores, fio de separação, animação |
+| [src/styles/loading.css](../../../src/styles/loading.css) | Tela de carregamento e animação em loop |
+| [public/riskcare-logo.svg](../../../public/riskcare-logo.svg) | Versão estática com cores fixas, para favicon, PDF e compartilhamento |
+| [public/riskcare_logo.png](../../../public/riskcare_logo.png) | Original; ainda usado no login, formulário, resultado e favicon (MNT-08) |
 | [logo/comparacao.png](logo/comparacao.png) e [logo/animacao-quadros.png](logo/animacao-quadros.png) | Registro visual deste trabalho |
 
 ## 6. Como ajustar o desenho no futuro
@@ -100,5 +104,5 @@ Comportamento:
 
 ## 7. Pendências
 
-- **FR-25:** usar o SVG também no cabeçalho do login, no formulário, no resultado, no favicon e no PDF (a tela de carregamento já usa).
+- **MNT-08:** usar o SVG também no cabeçalho do login, no formulário, no resultado, no favicon e no PDF (a tela de carregamento já usa).
 - Se um dia houver um designer, vale refinar a espessura variável do laço; a estrutura e a animação continuam iguais.

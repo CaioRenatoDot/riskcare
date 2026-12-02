@@ -23,7 +23,7 @@ const HOW_IT_WORKS = [
   },
 ]
 
-// Tela "Antes de começar" (P0 em docs/formulario-simplificado-v2.md): explica a ferramenta e pede o aceite.
+// Tela "Antes de começar" (P0 da SPEC-003, docs/specs/003-verificacao-sinais/spec.md): explica a ferramenta e pede o aceite.
 function IntroStep({ accepted, onAcceptedChange, onContinue }) {
   const [showError, setShowError] = useState(false)
   const checkboxRef = useRef(null)

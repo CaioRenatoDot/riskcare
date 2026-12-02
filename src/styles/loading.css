@@ -1,4 +1,4 @@
-/* Tela de carregamento (src/components/RouteLoadingPage.jsx). Ver docs/design/logo.md. */
+/* Tela de carregamento (src/components/RouteLoadingPage.jsx). Ver docs/specs/002-logo-e-abertura/spec.md. */
 .route-loading {
   display: flex;
   flex-direction: column;

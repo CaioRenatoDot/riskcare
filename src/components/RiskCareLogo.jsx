@@ -1,4 +1,4 @@
-// Logo do RiskCare em SVG, redesenhada a partir de public/riskcare_logo.png (ver docs/design/logo.md).
+// Logo do RiskCare em SVG, redesenhada a partir de public/riskcare_logo.png (ver docs/specs/002-logo-e-abertura/spec.md).
 // O laço é um único caminho com contorno, o que permite animá-lo "sendo desenhado".
 // Cores e animação ficam em src/styles/logo.css.
 

@@ -1,13 +1,22 @@
-# Planejamento do formulário de avaliação
+# SPEC-006 — Avaliação ampliada
 
-> Documento vivo. Última revisão: 28/10/2026 (nomes das etapas).
-> Relacionado: [PLANEJAMENTO.md](../PLANEJAMENTO.md) (seção 3.1) e [CHECKLIST.md](../CHECKLIST.md) (itens FM-10 a FM-14).
+> **Status:** Rascunho (pendências na seção 9; depende de DEC-016)
+> **Prioridade:** Baixa (vem depois da SPEC-003, DEC-007)
+> **Decisões relacionadas:** DEC-005, DEC-006, DEC-007, DEC-016 e DEC-017 (em aberto)
+> **Depende de:** [SPEC-003](../003-verificacao-sinais/spec.md) (fluxo principal) e [SPEC-005](../005-conteudo-e-fontes/spec.md) (registro de fontes)
+> Plano: [plan.md](plan.md) · Tarefas: [tasks.md](tasks.md)
+> Última revisão: 02/12/2026 (reorganizada em SDD a partir de `docs/formulario.md`, revisão de 28/10/2026).
 
-> **Decisão de 29/10/2026:** o fluxo inicial do site será o **formulário simplificado** de
-> [formulario-simplificado-v2.md](formulario-simplificado-v2.md) (5 perguntas: sinais, idade, UF/município e
-> mamografia, sem login e sem classificação). **Este documento passa a especificar a "avaliação ampliada"**:
-> opcional, oferecida depois do formulário curto, para quem quiser entender seus fatores de risco. As perguntas
-> em comum (P0, P1, P2, P3 e P25 daqui) usam os mesmos códigos nos dois fluxos.
+Avaliação **opcional**, oferecida depois da [verificação de sinais](../003-verificacao-sinais/spec.md), para quem quer
+entender seus fatores de risco. Substitui a avaliação v1 atual (`/formulario` e `/resultados`, com login).
+
+**Perguntas em comum com a SPEC-003.** O vínculo é o **código do campo**, não o número da pergunta (que é local a
+cada spec): `consent` (P0 aqui e lá), `age` (P1 e P1), `uf` (P2 e P2), `signs` (P3 aqui, P4 lá) e `last_mammogram`
+(P25 aqui, P5 lá). A SPEC-003 tem a opção `unknown` em `last_mammogram`; aqui ela falta (ver pendências).
+A versão anterior deste texto dizia que os números eram os mesmos nos dois fluxos, o que não era verdade.
+
+**Ainda falta, no formato SDD:** requisitos (RF/RNF) e critérios de aceite (CA) numerados. As regras das seções 4 e 5
+já são verificáveis; ao aprovar esta spec, cada uma vira um CA.
 
 Este documento define **de onde vêm as fontes, quais são as etapas, quais perguntas são feitas e como o
 resultado usa cada resposta**, em três versões do formulário. Ele é a referência para implementar a avaliação v2 (área Formulário e resultado + Back).
@@ -46,7 +55,7 @@ Status: ✅ conferida (trecho localizado) · ⚠️ a confirmar no texto oficial
 | S8 | NCI — Breast Cancer Risk Assessment Tool (modelo de Gail), [bcrisktool.cancer.gov](https://bcrisktool.cancer.gov/) | Cálculo de risco em 5 anos e ao longo da vida (v3) | ⚠️ |
 
 Regra: cada pergunta abaixo aponta para uma ou mais fontes. Antes de publicar a v2, todas as ⚠️ precisam
-virar ✅ com URL, edição e data de acesso registradas no registro central de fontes (CT-01).
+virar ✅ com URL, edição e data de acesso registradas no registro central de fontes ([SPEC-005](../005-conteudo-e-fontes/spec.md)).
 
 ---
 
@@ -54,7 +63,7 @@ virar ✅ com URL, edição e data de acesso registradas no registro central de 
 
 | Versão | Quando | Resumo |
 |--------|--------|--------|
-| **v1** | Hoje + ajustes de credibilidade | Formulário atual (5 etapas, 20 campos, score por pesos). Os ajustes só acrescentam o aviso de alerta (FM-04) e remove o nome completo (FM-05). |
+| **v1** | Hoje + ajustes de credibilidade | Formulário atual (5 etapas, 20 campos, score por pesos). Os ajustes só acrescentam o aviso de alerta (MNT-21) e removem o nome completo (MNT-22). |
 | **v2** | Próxima versão | Tela de boas-vindas + 7 etapas (ver 4.0). Quatro saídas independentes: **alerta**, **classificação por critérios** (risco habitual / elevado), **rastreamento** e **hábitos de proteção**. Códigos estáveis nas opções. |
 | **v3** | Futuro | v2 + número do **modelo de Gail** quando aplicável, "por que perguntamos isso?", salvar progresso, densidade mamária opcional. |
 
@@ -271,18 +280,9 @@ curta e fonte, sem compor pontuação.
 
 ---
 
-## 8. Implementação da v2
+## 8. Implementação
 
-1. **Definição única do formulário** compartilhada entre front e back (ex.: `shared/assessment/formV2.js`):
-   etapas, perguntas, opções com códigos, condições (P9/P10, P18), finalidade e fonte de cada pergunta.
-2. **Front:** o formulário é montado a partir dessa definição; o aviso de alerta aparece assim que P3 é marcado.
-3. **Back:** validação com `zod` gerada da definição; um módulo por saída (`criteria.js`, `screening.js`,
-   `habits.js`) em `server/lib/riskAssessment/`.
-4. **Banco:** gravar `formVersion = 'form-v2'` em `QuestionnaireResponse` (campo já existe); respostas seguem
-   em JSON. Migration apenas para tornar o nome opcional (BK-10). Avaliações v1 continuam exibidas como v1.
-5. **Versão do modelo:** subir `RISK_MODEL_VERSION`.
-6. **Testes (Vitest):** um caso por critério (ex.: "P9 = yes → risco elevado"; "P3 marcado → alerta sem
-   mudar a classificação"; "P4 = yes → sem classificação").
+Movida para o [plano técnico](plan.md).
 
 ---
 
@@ -293,4 +293,27 @@ curta e fonte, sem compor pontuação.
 - [ ] Escolher e citar a diretriz internacional para BRCA e radioterapia (S6).
 - [ ] Localizar a página vigente de fatores de risco do INCA (S5) e conferir as faixas (menarca, menopausa).
 - [ ] Definir os pesos do índice de hábitos com fonte (5.4).
-- [ ] Revisão do conteúdo por profissional de saúde (decisão em aberto no CHECKLIST).
+- [ ] Revisão do conteúdo por profissional de saúde (DEC-016).
+- [ ] Incluir `unknown` ("não sei") em P25, como na SPEC-003.
+- [ ] Numerar requisitos (RF/RNF) e critérios de aceite (CA) a partir das seções 4 e 5.
+
+---
+
+## 10. Resultado e relatório
+
+Vindo do antigo `PLANEJAMENTO.md` (seções 3.2 e 4.3). A ordem e as regras de cada bloco estão na seção 5.
+
+1. Sinais de alerta (se houver), em destaque e antes de tudo.
+2. Classificação por critérios, com os critérios atendidos e a fonte de cada um.
+3. **Plano de ação personalizado:** de 3 a 5 recomendações concretas a partir das respostas, cada uma com fonte.
+4. Rastreamento: "seus exames estão em dia?".
+5. Hábitos de proteção e fatores informativos.
+6. **Perguntas para levar à consulta**, geradas a partir das respostas.
+7. Botões: **Baixar PDF**, Imprimir (`@media print`), Salvar na conta (SPEC-008), Refazer.
+8. Fontes e limitações.
+
+**Relatório em PDF:** resumo, respostas, resultado, plano de ação, perguntas para o médico, fontes e aviso. Gerado no
+navegador (sugestão: `@react-pdf/renderer`), para funcionar sem login e sem enviar dados ao servidor.
+
+Na v3: gráfico do risco em 5 anos da pessoa contra a média da idade (dados do próprio modelo de Gail), lembrete de
+mamografia exportável (`.ics`) e card de compartilhamento sem dados pessoais.
