@@ -1,15 +1,23 @@
-# Home como portal (próxima versão da home)
+# SPEC-001 — Home como portal e páginas de conteúdo
 
-> Decidido em 28/10/2026. Status: **implementado** na branch `feat/front-home-redesign` (aguardando PR).
-> Itens no [CHECKLIST.md](../../CHECKLIST.md): FR-17 e CT-15 a CT-18.
-> Visual: [design-system.md](design-system.md).
+> **Status:** Concluída (decidida em 28/10/2026, DEC-004; entregue no PR #19)
+> **Prioridade:** Alta
+> **Decisões relacionadas:** DEC-003, DEC-004, DEC-007, DEC-008, DEC-011
+> Visual: [design-system.md](../../design/design-system.md).
+> Entregou os antigos FR-14 a FR-17, FR-26, FR-30, CT-15 a CT-18, CT-21 e CT-22 (ver
+> [ids-antigos.md](../../historico/ids-antigos.md)). Spec escrita antes da adoção do SDD: não tem RF/CA numerados;
+> os critérios de aceite estão na seção 6.
+>
+> **Atualização (DEC-007):** a tabela da seção 0 diz que o botão principal não seria "Verificar sinais". Isso mudou:
+> quando a [SPEC-003](../003-verificacao-sinais/spec.md) estiver pronta, o botão principal passa a ser
+> "Verificar sinais" (SPEC-003/T-09).
 
 ## 0. Versão atual da home pública (29/10/2026)
 
 A home de **visitante** foi refeita a partir da referência enviada pelo Caio:
 [home-v2/referencia.png](home-v2/referencia.png). Componentes em
-[src/components/home/PortalSections.jsx](../../src/components/home/PortalSections.jsx), estilos em
-[src/styles/portal.css](../../src/styles/portal.css). O painel de quem está logada continua como descrito na seção 5.
+[src/components/home/PortalSections.jsx](../../../src/components/home/PortalSections.jsx), estilos em
+[src/styles/portal.css](../../../src/styles/portal.css). O painel de quem está logada continua como descrito na seção 5.
 
 Estrutura: abertura com foto em largura total → faixa escura "Comece por aqui" (sinais, mamografia, onde buscar
 atendimento) → "Você sabia?" (carrossel manual) → notícias em destaque + "Em números" e "Precisa de ajuda?" →
@@ -26,10 +34,10 @@ Onde a implementação difere da referência, e por quê:
 | Dica "a mamografia pode identificar alterações…" | Dicas da lista verificada (`TIPS`) | Toda dica precisa de fonte registrada |
 | Foto de outra consulta | Foto já licenciada (Thirdman / Pexels) | Mesma composição, licença registrada |
 
-Também entrou a página `/noticias` para o link "Ver todas as notícias" (CT-22).
+Também entrou a página `/noticias` para o link "Ver todas as notícias".
 
 **Abertura com fotos alternando (29/10/2026):** três fotos (consulta, acolhimento e conversa com a paciente; créditos
-em [design-system.md](design-system.md)) se alternam no fundo a cada 7 s, com dissolução; o título, o texto e os botões ficam fixos. Há pontos para escolher a
+em [design-system.md](../../design/design-system.md)) se alternam no fundo a cada 7 s, com dissolução; o título, o texto e os botões ficam fixos. Há pontos para escolher a
 foto e botão de pausar; a troca para com mouse ou foco na abertura e não acontece com `prefers-reduced-motion`.
 O crédito embaixo acompanha a foto exibida. Foi escolhida esta versão, e não um carrossel com textos diferentes
 por slide, para manter a mensagem principal sempre visível.
@@ -56,12 +64,12 @@ Sites de referência em saúde (INCA, NHS, Mayo Clinic, gov.br) tratam a home co
 
 Todas com o conteúdo já verificado, fonte visível e o mesmo design system.
 
-| Rota | Conteúdo | Fonte | Item |
-|------|----------|-------|------|
-| `/sinais-de-alerta` | Os 5 sinais, o que fazer ao notar alguma alteração | INCA, cartilha 2026 | CT-15 |
-| `/mamografia` | Quando fazer: 50–74 anos a cada 2 anos; 40–49 e acima de 74 por demanda, após orientação; Lei nº 15.284/2025 (a partir dos 40 no SUS) | Nota técnica do MS (notícia do INCA, 29/09/2025) e Lei nº 15.284/2025 | CT-16 |
-| `/onde-buscar-ajuda` | Unidade básica de saúde, Disque Saúde 136, CVV 188 | — | CT-17 |
-| `/perguntas-frequentes` | As perguntas que hoje estão na home | — | CT-18 |
+| Rota | Conteúdo | Fonte |
+|------|----------|-------|
+| `/sinais-de-alerta` | Os 5 sinais, o que fazer ao notar alguma alteração | INCA, cartilha 2026 |
+| `/mamografia` | Quando fazer: 50–74 anos a cada 2 anos; 40–49 e acima de 74 por demanda, após orientação; Lei nº 15.284/2025 (a partir dos 40 no SUS) | Nota técnica do MS (notícia do INCA, 29/09/2025) e Lei nº 15.284/2025 |
+| `/onde-buscar-ajuda` | Unidade básica de saúde, Disque Saúde 136, CVV 188 | — |
+| `/perguntas-frequentes` | As perguntas que hoje estão na home | — |
 
 ## 4. Estrutura da nova home
 
@@ -104,7 +112,7 @@ Todas com o conteúdo já verificado, fonte visível e o mesmo design system.
      - com resultado salvo: "Seu último resultado" + data + "Ver resultado".
    - **Atalhos** para Sinais de alerta, Mamografia, Onde buscar ajuda e Perguntas frequentes.
 3. **Notícias em lista:** data, fonte e título, como nos portais oficiais (sem cards de marketing). Usa
-   [src/content/news.js](../../src/content/news.js) e, no futuro, a busca automática do back (BK-13).
+   [src/content/news.js](../../../src/content/news.js) e, no futuro, a busca automática do back ([SPEC-009](../009-noticias-automaticas/spec.md)).
 4. **Coluna lateral:** os números do INCA em formato compacto, com fonte, e os contatos de apoio (136 e 188).
 
 ### 4.2 O que sai da home
@@ -148,7 +156,7 @@ A rota `/` mostra uma versão diferente conforme a sessão (`src/pages/HomePage.
 
 - **Classificação de risco na home:** o cálculo atual é o da v1; destacar o número na tela inicial reforçaria um
   resultado que vai mudar com a avaliação v2. A home mostra a data e leva ao resultado.
-- **"Meu histórico":** a API só devolve a última avaliação. Entra quando existir o histórico (BK-07).
+- **"Meu histórico":** a API só devolve a última avaliação. Entra quando existir o histórico ([SPEC-008](../008-conta-opcional/spec.md)).
 - **"Check-in recomendado", "4 especialistas disponíveis", clínica, médica e laudos:** funcionalidades ou dados
   inexistentes.
 - **Barra fixa de apoio no rodapé da tela:** disputaria espaço com o VLibras e os controles de acessibilidade.
